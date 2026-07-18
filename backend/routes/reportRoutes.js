@@ -7,6 +7,7 @@ import { getAllReports } from "../controllers/reportController.js";
 import { getReportById } from "../controllers/reportController.js";
 import { deleteReport } from "../controllers/reportController.js";
 import { getDashboardStats } from "../controllers/reportController.js";
+import {askReportQuestion} from "../controllers/chatController.js";
 const router=express.Router();
 
 router.post("/upload",authMiddleware,upload.single("logFile"),uploadReport);
@@ -36,6 +37,7 @@ router.delete(
     deleteReport
 );
 
+router.post("/:id/chat",authMiddleware,askReportQuestion);
 
 
 export default router;
