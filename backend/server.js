@@ -7,8 +7,8 @@ import reportroutes from "./routes/reportRoutes.js";
 
 import connectDB from "./config/db.js";
 
-import dns from 'node:dns';
-dns.setServers(['8.8.8.8', '1.1.1.1']);
+// import dns from 'node:dns';
+// dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 
 
@@ -16,7 +16,11 @@ const app = express();
 
 connectDB();
 
-app.use(cors());
+app.use(cors({
+    origin:[
+        "http://localhost:5173",
+    ]
+}));
 app.use(express.json());
 
 app.use("/account", authroutes);

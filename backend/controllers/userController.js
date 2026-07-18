@@ -3,40 +3,65 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 
-export const registerUser=async(req,res)=>{
-       try{
-        const {name,email,password}=req.body;
-         if(!name || !email || !password ){
-            res.status(400).json({
-                success:false,
-                message:"All fields required"
+export const registerUser = async (req, res) => {
+
+    try {
+
+        const { name, email, password } = req.body;
+
+        if (!name || !email || !password) {
+
+            return res.status(400).json({
+                success: false,
+                message: "All fields are required."
             });
-         }
 
-         const existsuser=await User.findOne({email});
+        }
 
-         if (existsuser){
-            res.status(409).json({
-                success:false,
-                message:"email already exists"
+        // Password validation
+        const passwordRegex = /^(?=(?:.*\d){3,})(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$/;
+
+        if (!passwordRegex.test(password)) {
+
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 6 characters long and contain at least 3 digits and 1 special character."
             });
-         }
-         const hashedpassword=await bcrypt.hash(password,10);
-         const user=await User.create({
-            name,email,password:hashedpassword
-         });
 
-         res.status(200).json({
-            success:true,
-            message:"registration successfull"
-         });
+        }
 
-}catch(error){
-     res.status(400).json({
-        success:false,
-        message:error.message
-     });
-}
+        const existsUser = await User.findOne({ email });
+
+        if (existsUser) {
+
+            return res.status(409).json({
+                success: false,
+                message: "Email already exists."
+            });
+
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        await User.create({
+            name,
+            email,
+            password: hashedPassword
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Registration successful."
+        });
+
+    } catch (error) {
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+
+    }
 
 };
 

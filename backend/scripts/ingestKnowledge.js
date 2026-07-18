@@ -1,7 +1,7 @@
 import "../config/env.js";
-import dns from 'node:dns';
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// import dns from 'node:dns';
+// dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import connectDB from "../config/db.js";
 
@@ -48,7 +48,7 @@ const getMarkdownFiles = async (dir) => {
 
 };
 await connectDB();
-await Knowledge.deleteMany({});
+
 console.log("Existing knowledge cleared.");
 
 const knowledgePath = path.join(

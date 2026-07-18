@@ -9,9 +9,24 @@ const [password, setPassword] = useState("");
 
     const navigate = useNavigate();
 
-   const handleSubmit = async (e) => {
+    const isStrongPassword = (password) => {
 
+    const regex = /^(?=(?:.*\d){3,})(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$/;
+
+    return regex.test(password);
+
+};
+
+   const handleSubmit = async (e) => {
+   
     e.preventDefault();
+    if (!isStrongPassword(password)) {
+
+    alert("Password must be at least 6 characters long and contain at least 3 digits and 1 special character.");
+
+    return;
+
+}
 
     try {
 
@@ -78,7 +93,10 @@ const [password, setPassword] = useState("");
     className="form-control"
     value={password}
     onChange={(e)=>setPassword(e.target.value)}
-/>
+   /> 
+    <small className="text-muted">
+        Password must contain at least 6 characters, 3 digits, and 1 special symbol.
+    </small>
 
                 </div>
 
