@@ -53,62 +53,98 @@ const [password, setPassword] = useState("");
 };
 
     return (
-
-        <div className="container mt-5">
-
-            <h2>Create Account</h2>
-
-            <form onSubmit={handleSubmit}>
-
-                <div className="mb-3">
-
-                    <label>Name</label>
-
-                    <input
-    className="form-control"
-    value={name}
-    onChange={(e)=>setName(e.target.value)}
-          />
-
+        <main className="auth-page">
+            <section className="auth-brand">
+                <div>
+                    <span className="eyebrow">Start triage faster</span>
+                    <h1>Create your analyst workspace.</h1>
+                    <p>
+                        Register to upload reports, track severity trends, and keep each investigation organized from dashboard to AI response.
+                    </p>
                 </div>
 
-                <div className="mb-3">
+                <p className="auth-footnote">
+                    Use a strong password so report data stays protected.
+                </p>
+            </section>
 
-                    <label>Email</label>
+            <section className="auth-content">
+                <div className="auth-card">
+                    <h2>Create account</h2>
+                    <p className="mb-4">
+                        Set up access for the AI SOC Copilot dashboard.
+                    </p>
 
-                    <input
-    type="email"
-    className="form-control"
-    value={email}
-    onChange={(e)=>setEmail(e.target.value)}
-/>
+                    <form onSubmit={handleSubmit}>
+                        <div className="mb-3">
+                            <label className="form-label" htmlFor="register-name">
+                                Name
+                            </label>
+
+                            <input
+                                id="register-name"
+                                className="form-control"
+                                placeholder="Your name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="mb-3">
+                            <label className="form-label" htmlFor="register-email">
+                                Email
+                            </label>
+
+                            <input
+                                id="register-email"
+                                type="email"
+                                className="form-control"
+                                placeholder="analyst@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="mb-4">
+                            <label className="form-label" htmlFor="register-password">
+                                Password
+                            </label>
+
+                            <input
+                                id="register-password"
+                                type="password"
+                                className="form-control"
+                                placeholder="Minimum 6 characters"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+
+                            <div className="form-text">
+                                Use at least 6 characters, 3 digits, and 1 special symbol.
+                            </div>
+                        </div>
+
+                        <button className="btn btn-success w-100">
+                            Register
+                        </button>
+                    </form>
+
+                    <div className="auth-switch mt-4">
+                        <span className="text-muted">Already registered?</span>
+                        <button
+                            className="btn btn-secondary"
+                            type="button"
+                            onClick={() => navigate("/login")}
+                        >
+                            Sign in
+                        </button>
+                    </div>
                 </div>
-
-                <div className="mb-3">
-
-                    <label>Password</label>
-
-                    <input
-    type="password"
-    className="form-control"
-    value={password}
-    onChange={(e)=>setPassword(e.target.value)}
-   /> 
-    <small className="text-muted">
-        Password must contain at least 6 characters, 3 digits, and 1 special symbol.
-    </small>
-
-                </div>
-
-                <button
-                    className="btn btn-success"
-                >
-                    Register
-                </button>
-
-            </form>
-
-        </div>
+            </section>
+        </main>
 
     );
 

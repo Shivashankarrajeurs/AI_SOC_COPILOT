@@ -1,42 +1,59 @@
 import { useNavigate } from "react-router-dom";
 
 function LandingPage() {
-
     const navigate = useNavigate();
 
     return (
+        <main className="landing-page">
+            <section className="landing-panel">
+                <div>
+                    <span className="eyebrow">
+                        Security report intelligence
+                    </span>
 
-        <div
-            className="d-flex justify-content-center align-items-center vh-100 bg-dark text-white"
-        >
-
-            <div className="text-center">
-
-                <h1 className="display-3 fw-bold">
+                    <h1 className="landing-title">
                     AI SOC Copilot
-                </h1>
+                    </h1>
 
-                <p className="lead mb-5">
-                    AI Powered Security Report Analyzer
-                </p>
+                    <p className="landing-copy">
+                        Analyze security reports, summarize attack context, prioritize severity, and ask AI follow-up questions from one responsive operations workspace.
+                    </p>
 
-                <button
-                    className="btn btn-primary btn-lg me-3"
-                    onClick={() => navigate("/login")}
-                >
-                    Sign In
-                </button>
+                    <div className="landing-actions">
+                        <button
+                            className="btn btn-primary btn-lg"
+                            onClick={() => navigate("/login")}
+                        >
+                            Sign In
+                        </button>
 
-                <button
-                    className="btn btn-outline-light btn-lg"
-                    onClick={() => navigate("/register")}
-                >
-                    Sign Up
-                </button>
+                        <button
+                            className="btn btn-outline-light btn-lg"
+                            onClick={() => navigate("/register")}
+                        >
+                            Create Account
+                        </button>
+                    </div>
+                </div>
 
-            </div>
+                <div className="signal-board" aria-label="Platform capabilities">
+                    <div className="signal-card">
+                        <strong>01</strong>
+                        <span>Upload logs, PDFs, CSV, JSON, and text reports.</span>
+                    </div>
 
-        </div>
+                    <div className="signal-card">
+                        <strong>02</strong>
+                        <span>Review severity, confidence, summaries, and recommendations.</span>
+                    </div>
+
+                    <div className="signal-card">
+                        <strong>03</strong>
+                        <span>Question the AI copilot directly inside each report.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
 
     );
 }

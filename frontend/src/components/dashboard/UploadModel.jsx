@@ -67,7 +67,7 @@ function UploadModal({ show, onClose,onUploadSuccess}) {
 
                     <div className="modal-header">
 
-                        <h5>
+                        <h5 className="modal-title">
 
                             Upload Security Report
 
@@ -81,8 +81,12 @@ function UploadModal({ show, onClose,onUploadSuccess}) {
                     </div>
 
                     <div className="modal-body">
+                        <label className="form-label" htmlFor="report-upload">
+                            Report file
+                        </label>
 
                         <input
+                            id="report-upload"
                             type="file"
                             className="form-control"
                             accept=".log,.txt,.csv,.json,.pdf"
@@ -97,7 +101,7 @@ function UploadModal({ show, onClose,onUploadSuccess}) {
 
                             selectedFile && (
 
-                                <div className="mt-3">
+                                <div className="mt-3 text-muted">
 
                                     Selected:
 

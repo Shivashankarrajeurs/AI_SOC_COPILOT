@@ -71,87 +71,103 @@ function Dashboard() {
   return (
     <>
       <Navbar /> 
+      <main className="dashboard-page">
+        <div className="app-container">
+          <header className="dashboard-header">
+            <div>
+              <span className="eyebrow">Operations dashboard</span>
+              <h1>Security reports</h1>
+              <p>
+                Track uploaded findings, monitor severity distribution, and open any report for AI-assisted investigation.
+              </p>
+            </div>
+
+            <button
+              className="btn btn-primary"
+              onClick={() => setShowUploadModal(true)}
+            >
+              Upload Report
+            </button>
+          </header>
+
+          <section className="stats-grid" aria-label="Report severity statistics">
+            <StatCard
+              title="Total Reports"
+              value={stats.totalReports}
+              color="primary"
+            />
+
+            <StatCard
+              title="Critical"
+              value={stats.critical}
+              color="danger"
+            />
+
+            <StatCard
+              title="High"
+              value={stats.high}
+              color="danger"
+            />
+
+            <StatCard
+              title="Medium"
+              value={stats.medium}
+              color="warning"
+            />
+
+            <StatCard
+              title="Low"
+              value={stats.low}
+              color="success"
+            />
+          </section>
+
+          <section className="reports-section">
+            <div className="section-heading">
+              <div>
+                <h2>Recent Reports</h2>
+                <p>Open a report to inspect recommendations and ask the copilot.</p>
+              </div>
+            </div>
+
+            {
+              reports.length === 0 ?
+
+              (
+                <div className="empty-state">
+                  No reports found. Upload a report to start analysis.
+                </div>
+              )
+
+              :
+
+              (
+                <div className="report-list">
+                  {reports.map((report) => (
+
+                    <ReportCard
+                      key={report._id}
+                      report={report}
+                    />
+
+                  ))}
+                </div>
+              )
+
+            }
+          </section>
+        </div>
+      </main>
+
       <UploadButton
-
         onClick={() => setShowUploadModal(true)}
+      />
 
-    />
-    <UploadModal
-
-    show={showUploadModal}
-
-    onClose={() => setShowUploadModal(false)}
-    onUploadSuccess={handleUploadSuccess}
-/>
-
-        <div className="container mt-4">
-
-  <div className="row">
-
-    <StatCard
-      title="Total Reports"
-      value={stats.totalReports}
-      color="primary"
-    />
-
-    <StatCard
-      title="High"
-      value={stats.high}
-      color="danger"
-    />
-
-    <StatCard
-      title="Medium"
-      value={stats.medium}
-      color="warning"
-    />
-
-    <StatCard
-      title="Low"
-      value={stats.low}
-      color="success"
-    />
-
-  </div>
-
-</div>
-
- <div className="mt-5">
-
-    <h3 className="mb-4">
-
-        Recent Reports
-
-    </h3>
-
-    {
-
-        reports.length === 0 ?
-
-        (
-
-            <p>No reports found.</p>
-
-        )
-
-        :
-
-        (
-
-            reports.map((report) => (
-
-                <ReportCard
-                    key={report._id}
-                    report={report}
-                />
-
-            ))
-
-        )
-
-    }
-
-</div>
+      <UploadModal
+        show={showUploadModal}
+        onClose={() => setShowUploadModal(false)}
+        onUploadSuccess={handleUploadSuccess}
+      />
 
     </>
   );

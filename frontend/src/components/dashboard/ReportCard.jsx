@@ -28,15 +28,15 @@ function ReportCard({ report }) {
 
     return (
 
-        <div className="card shadow-sm mb-3">
+        <article className="card report-card">
 
-            <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="card-body">
 
                 <div>
 
-                    <h5>{report.attack}</h5>
+                    <h3>{report.attack}</h3>
 
-                    <p className="mb-1 text-muted">
+                    <p>
 
                         {report.summary}
 
@@ -54,12 +54,12 @@ function ReportCard({ report }) {
                     className="btn btn-primary"
                     onClick={() => navigate(`/report/${report._id}`)}
                 >
-                    View
+                    View Report
                 </button>
 
             </div>
 
-        </div>
+        </article>
 
     );
 

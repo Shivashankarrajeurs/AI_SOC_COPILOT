@@ -12,7 +12,7 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <nav className="navbar navbar-expand-lg navbar-dark shadow-sm">
       <div className="container">
 
         <Link className="navbar-brand fw-bold" to="/dashboard">
@@ -21,7 +21,7 @@ function Navbar() {
 
         <div className="d-flex align-items-center">
 
-          <span className="text-white me-3">
+          <span className="navbar-user me-3">
             Welcome, <strong>{user?.name}</strong>
           </span>
 

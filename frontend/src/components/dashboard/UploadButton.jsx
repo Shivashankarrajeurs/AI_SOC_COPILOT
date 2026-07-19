@@ -3,10 +3,10 @@ function UploadButton({ onClick }) {
     return (
 
         <button
-            className="btn btn-primary"
+            className="btn btn-primary floating-upload"
             onClick={onClick}
         >
-            + Upload Report
+            Upload Report
         </button>
 
     );

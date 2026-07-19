@@ -1,20 +1,18 @@
 function StatCard({ title, value, color }) {
   return (
-    <div className="col-lg-3 col-md-6 mb-4">
-      <div className={`card border-${color} shadow-sm h-100`}>
-        <div className="card-body text-center">
+      <div className={`card stat-card tone-${color}`}>
+        <div className="card-body">
 
-          <h6 className="text-muted">
+          <p className="stat-label">
             {title}
-          </h6>
+          </p>
 
-          <h2 className={`text-${color}`}>
+          <h2 className="stat-value">
             {value}
           </h2>
 
         </div>
       </div>
-    </div>
   );
 }
 
